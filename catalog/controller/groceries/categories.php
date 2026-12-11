@@ -2756,6 +2756,10 @@ public function deleteCategory(): void {
             throw new \Exception("Category not found");
         }
 
+        // Invalidate API response caches
+        $this->load->library('api_cache', $this->cache, $this->db);
+        $this->library_api_cache->invalidateAll();
+
         $this->response->setOutput(json_encode([
             "status" => "success",
             "message" => "Category deleted successfully"
