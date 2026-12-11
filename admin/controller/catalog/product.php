@@ -1513,6 +1513,10 @@ class Product extends \Opencart\System\Engine\Controller {
 				$this->model_catalog_product->editVariants($post_info['product_id'], $post_info);
 			}
 
+			// Invalidate API response caches so app endpoints reflect changes immediately
+			$this->load->library('api_cache', $this->cache, $this->db);
+			$this->library_api_cache->invalidateAll();
+
 			$json['success'] = $this->language->get('text_success');
 		}
 
@@ -1548,6 +1552,10 @@ class Product extends \Opencart\System\Engine\Controller {
 				$this->model_catalog_product->deleteProduct($product_id);
 			}
 
+			// Invalidate API response caches
+			$this->load->library('api_cache', $this->cache, $this->db);
+			$this->library_api_cache->invalidateAll();
+
 			$json['success'] = $this->language->get('text_success');
 		}
 
@@ -1581,6 +1589,10 @@ class Product extends \Opencart\System\Engine\Controller {
 			foreach ($selected as $product_id) {
 				$this->model_catalog_product->copyProduct($product_id);
 			}
+
+			// Invalidate API response caches
+			$this->load->library('api_cache', $this->cache, $this->db);
+			$this->library_api_cache->invalidateAll();
 
 			$json['success'] = $this->language->get('text_success');
 		}

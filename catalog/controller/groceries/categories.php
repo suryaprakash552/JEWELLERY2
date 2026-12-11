@@ -1557,14 +1557,17 @@ public function Order_sendwhatsapp(): void
         return;
     }
 
-    // Cache check
+    // Cache check (skip when ?refresh=true is passed)
     $language_id = (int)$this->config->get('config_language_id');
     $cache_key = 'api.fashion_data.' . $language_id;
+    $skip_cache = isset($this->request->get['refresh']) && $this->request->get['refresh'] === 'true';
 
-    $cached_data = $this->cache->get($cache_key);
-    if (!empty($cached_data)) {
-        $this->response->setOutput(json_encode($cached_data));
-        return;
+    if (!$skip_cache) {
+        $cached_data = $this->cache->get($cache_key);
+        if (!empty($cached_data)) {
+            $this->response->setOutput(json_encode($cached_data));
+            return;
+        }
     }
 
     $this->load->model('groceries/categories');

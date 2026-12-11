@@ -614,6 +614,10 @@ if (isset($this->request->post['offer_percentage'])) {
 				$this->model_catalog_category->deleteCategory($category_id);
 			}
 
+			// Invalidate API response caches
+			$this->load->library('api_cache', $this->cache, $this->db);
+			$this->library_api_cache->invalidateAll();
+
 			$json['success'] = $this->language->get('text_success');
 		}
 
