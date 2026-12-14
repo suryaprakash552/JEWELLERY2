@@ -2416,6 +2416,10 @@ public function getDeliveryFee(): void {
             }
             
          
+            // Invalidate API response caches so endpoints reflect changes immediately
+            $this->load->library('api_cache', $this->cache, $this->db);
+            $this->library_api_cache->invalidateAll();
+
             $all_products = $this->model_groceries_categories->getAllProducts(0, 1000);
             $related_products = ($product_id > 0) ? $this->model_groceries_categories->getRelatedProducts($product_id) : [];
             
@@ -2488,6 +2492,10 @@ public function getDeliveryFee(): void {
 
         // delete product
         $this->model_product_addproducts->delete($product_id);
+
+        // Invalidate API response caches
+        $this->load->library('api_cache', $this->cache, $this->db);
+        $this->library_api_cache->invalidateAll();
 
         $this->response->setOutput(json_encode([
             "status" => "success",
@@ -2590,6 +2598,10 @@ public function getDeliveryFee(): void {
                                                             "status"=>$status,
                                                             "offer_products" => $post['offer_products'] ?? []
                                                             ]);
+
+        // Invalidate API response caches
+        $this->load->library('api_cache', $this->cache, $this->db);
+        $this->library_api_cache->invalidateAll();
 
         $this->response->setOutput(json_encode([
         "status"=>"success",
